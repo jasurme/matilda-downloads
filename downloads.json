@@ -1,0 +1,31 @@
+{
+  "version": "2.0",
+  "build": 13,
+  "date": "2026-11-29",
+  "installers": [
+    {
+      "platform": "mac",
+      "filename": "Matilda-Mac-2.0.dmg",
+      "version": "2.0",
+      "build": 13,
+      "minimum": "macOS 26 or later",
+      "size": 3282387,
+      "sha256": "9fe74615fa0726883f121ceb974ada3e8bd5648018f84a100db4f94f46918ac9",
+      "drive_id": "1tRl_GlboD7BuMBnGD7zKpUYjZNkWcu3e",
+      "view_url": "https://drive.google.com/file/d/1tRl_GlboD7BuMBnGD7zKpUYjZNkWcu3e/view?usp=drivesdk",
+      "download_url": "https://drive.google.com/uc?id=1tRl_GlboD7BuMBnGD7zKpUYjZNkWcu3e&export=download"
+    },
+    {
+      "platform": "android",
+      "filename": "Matilda-Android-2.0.apk",
+      "version": "2.0",
+      "build": 13,
+      "minimum": "Android 8 or later",
+      "size": 48436,
+      "sha256": "620c8f5a385bdf963ebd2006a59705e924316a81b4dfca85b60f062b237c090d",
+      "drive_id": "1DxOGgQ5HzFbZFhBe5nWOFJYIr-o5wJFK",
+      "view_url": "https://drive.google.com/file/d/1DxOGgQ5HzFbZFhBe5nWOFJYIr-o5wJFK/view?usp=drivesdk",
+      "download_url": "https://drive.google.com/uc?id=1DxOGgQ5HzFbZFhBe5nWOFJYIr-o5wJFK&export=download"
+    }
+  ]
+}
