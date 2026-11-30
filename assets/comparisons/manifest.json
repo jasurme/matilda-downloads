@@ -1,0 +1,117 @@
+[
+  {
+    "id": "pair-1-7",
+    "title": "Passing vehicle",
+    "file": "pair-1-7.png",
+    "width": 1064,
+    "height": 396,
+    "clean": {
+      "file": "1.webp",
+      "crop": null
+    },
+    "predicted": {
+      "file": "7.jpg",
+      "crop": [
+        30,
+        215,
+        560,
+        569
+      ]
+    },
+    "sha256": "50a42c26293ee8f3590307f3c443b5d9307dbf12efcf8609e58500c1f02955eb",
+    "method": "Pillow crop, proportional resize and paste; no generative processing"
+  },
+  {
+    "id": "pair-2-9",
+    "title": "Parking lane",
+    "file": "pair-2-9.png",
+    "width": 778,
+    "height": 558,
+    "clean": {
+      "file": "2.jpg",
+      "crop": null
+    },
+    "predicted": {
+      "file": "9.jpg",
+      "crop": [
+        30,
+        215,
+        560,
+        922
+      ]
+    },
+    "sha256": "a401c5237dfa8945f1f4839b3fb9ae86e6fb407d45feb76a318129c4e62ef8ba",
+    "method": "Pillow crop, proportional resize and paste; no generative processing"
+  },
+  {
+    "id": "pair-3-8",
+    "title": "Wet road",
+    "file": "pair-3-8.png",
+    "width": 1064,
+    "height": 308,
+    "clean": {
+      "file": "3.avif",
+      "crop": null
+    },
+    "predicted": {
+      "file": "8.jpg",
+      "crop": [
+        30,
+        215,
+        560,
+        480
+      ]
+    },
+    "sha256": "aeda6b03949ff562d8d68d6e2d558c35dd206ec78ae40f483fb65f87215311fa",
+    "method": "Pillow crop, proportional resize and paste; no generative processing"
+  },
+  {
+    "id": "pair-11-4",
+    "title": "Street video",
+    "file": "pair-11-4.png",
+    "width": 748,
+    "height": 702,
+    "clean": {
+      "file": "11.jpg",
+      "crop": [
+        87,
+        315,
+        503,
+        1051
+      ]
+    },
+    "predicted": {
+      "file": "4.jpg",
+      "crop": [
+        109,
+        498,
+        481,
+        1158
+      ]
+    },
+    "sha256": "3d264086e16eff0839e3b524d22c9ca42f443ceabf1f3d1711d3166a2ce8e114",
+    "method": "Pillow crop, proportional resize and paste; no generative processing"
+  },
+  {
+    "id": "pair-12-5",
+    "title": "Drainage grate",
+    "file": "pair-12-5.png",
+    "width": 1064,
+    "height": 440,
+    "clean": {
+      "file": "12.jpg",
+      "crop": null
+    },
+    "predicted": {
+      "file": "5.jpg",
+      "crop": [
+        30,
+        215,
+        560,
+        613
+      ]
+    },
+    "sha256": "1a2c97d0963ce152aad7a5c848775352002a1f6abea5800d9dd8edc23a6c5dde",
+    "method": "Pillow crop, proportional resize and paste; no generative processing"
+  }
+]
