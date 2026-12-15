@@ -1,0 +1,11 @@
+/* Web-only additions: the Download apps button and its popup. */
+.web-apps-button{position:fixed;top:calc(env(safe-area-inset-top) + 10px);right:14px;z-index:50;border:0;border-radius:999px;background:#252c37;color:#fff;font:600 13px/1 system-ui,sans-serif;padding:9px 14px;cursor:pointer;box-shadow:0 4px 14px rgba(20,25,35,.18)}
+.web-apps-button:hover{background:#111722}
+#apps{border:0;border-radius:20px;padding:26px;max-width:720px;width:calc(100% - 28px);background:#f6f7f9;color:#21252c;font:15px/1.55 system-ui,sans-serif;box-shadow:0 30px 90px rgba(20,25,35,.35)}
+#apps::backdrop{background:rgba(20,25,35,.45)}
+#apps h2{margin:0 0 4px;font-size:22px;letter-spacing:-.02em}#apps .meta{color:#697281;font-size:13.5px;margin:0}
+#apps .downloads{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 10px}
+#apps .card{border:1px solid #e0e3e9;border-radius:18px;background:#fff;padding:22px}#apps .card h3{margin:0 0 6px;font-size:19px}
+#apps a.get{display:inline-block;text-decoration:none;background:#252c37;color:#fff;padding:10px 16px;border-radius:10px;font-weight:600;margin:10px 0}
+#apps .close{float:right;border:0;background:#e6e9ef;border-radius:50%;width:32px;height:32px;cursor:pointer;color:#3b4350}
+@media(max-width:640px){#apps .downloads{grid-template-columns:1fr}.web-apps-button{top:auto;bottom:calc(env(safe-area-inset-bottom) + 76px);right:12px}}

@@ -1,79 +1,12 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Matilda: your tasks, weekly goals, notes, files and AI assistant, saved to the cloud and live on every device.">
-<meta name="referrer" content="no-referrer">
-<title>Matilda</title>
-<link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<header>
-  <span class="mark" aria-hidden="true">M</span><span class="name">Matilda</span>
-  <button class="button small" type="button" data-open-apps>Download apps</button>
-</header>
-
-<main>
-  <span class="label">Version 2.1</span>
-  <h1>Your Matilda, across devices.</h1>
-  <p class="intro">Tasks, weekly goals, notes, files and an AI assistant. Every change is saved to the cloud the moment you make it and shows up live on your Mac, iPhone and Android.</p>
-  <button class="button" type="button" data-open-apps>Download apps</button>
-
-  <section class="features" aria-label="Features">
-    <div><h3>One account</h3><p>Sign in with the same email and password on every device.</p></div>
-    <div><h3>Live sync</h3><p>Edit on one device and it appears on the others within a second, like a messenger.</p></div>
-    <div><h3>Works offline</h3><p>Keep working without a connection; changes upload as soon as you’re back online.</p></div>
-  </section>
-</main>
-
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><meta name="description" content="Matilda: your tasks, weekly goals, notes, files and AI assistant, saved to the cloud and live on every device."><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://noirsyacwsemzltocwrj.supabase.co wss://noirsyacwsemzltocwrj.supabase.co https://www.googleapis.com; worker-src 'self'; form-action 'none'; base-uri 'none'"><title>Matilda</title><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="web.css"></head><body><div id="root"></div><dialog id="dialog"></dialog>
+<button class="web-apps-button" type="button" id="open-apps">Download apps</button>
 <dialog id="apps" aria-labelledby="apps-title">
-  <form method="dialog" class="dialog-close"><button type="submit" aria-label="Close">✕</button></form>
-  <h2 id="apps-title">Download Matilda</h2>
-  <p class="meta">Sign in with your existing Matilda email and password.</p>
-  <div class="downloads">
-    <section class="card" aria-labelledby="mac-title">
-      <h3 id="mac-title">Mac</h3>
-      <p class="meta">Apple silicon and Intel · <span data-field="mac.minimum">macOS 26 or later</span></p>
-      <a class="button" data-link="mac" href="https://drive.google.com/uc?id=1tRl_GlboD7BuMBnGD7zKpUYjZNkWcu3e&amp;export=download" rel="noopener">Download for Mac</a>
-      <p class="meta" data-field="mac.summary">Version 2.0 · Build 13 · 3.1 MB</p>
-      <details><summary>Install</summary><p>Google Drive may ask you to confirm the download. Open the DMG and drag <strong>Matilda Desktop</strong> into Applications, then open it and sign in.</p></details>
-    </section>
-    <section class="card" aria-labelledby="android-title">
-      <h3 id="android-title">Android</h3>
-      <p class="meta"><span data-field="android.minimum">Android 8 or later</span></p>
-      <a class="button" data-link="android" href="downloads/Matilda-Android-2.1.apk" download>Download for Android</a>
-      <p class="meta" data-field="android.summary">Version 2.1 · Build 14 · 48 KB</p>
-      <details><summary>Install</summary><p>Open the APK on your phone. Android may ask you to allow installs from your browser or file manager. It updates an existing Matilda install in place, keeping your sign-in.</p></details>
-    </section>
-  </div>
-  <p class="meta iphone">iPhone: the app is installed from Xcode on your Mac and uses the same account.</p>
+<form method="dialog"><button class="close" type="submit" aria-label="Close">✕</button></form>
+<h2 id="apps-title">Download Matilda</h2><p class="meta">Sign in with the same email and password. Everything stays in sync live.</p>
+<div class="downloads">
+<section class="card"><h3>Mac</h3><p class="meta" data-field="mac.minimum">macOS 26 or later</p><a class="get" data-link="mac" href="#" rel="noopener">Download for Mac</a><p class="meta" data-field="mac.summary"></p></section>
+<section class="card"><h3>Android</h3><p class="meta" data-field="android.minimum">Android 8 or later</p><a class="get" data-link="android" href="downloads/" download>Download for Android</a><p class="meta" data-field="android.summary"></p></section>
+</div>
+<p class="meta">iPhone: install from Xcode on your Mac; it uses the same account.</p>
 </dialog>
-
-<footer>Matilda · private, single-owner workspace</footer>
-
-<script>
-(() => {
-  const dialog = document.getElementById('apps')
-  for (const button of document.querySelectorAll('[data-open-apps]')) {
-    button.addEventListener('click', () => dialog.showModal())
-  }
-  // Click outside the popup closes it.
-  dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close() })
-  // Keep sizes and versions in step with downloads.json.
-  fetch('downloads.json', { cache: 'no-store' }).then((r) => r.json()).then((data) => {
-    for (const item of data.installers) {
-      const mb = item.size >= 1e6 ? (item.size / 1048576).toFixed(1) + ' MB' : Math.round(item.size / 1024) + ' KB'
-      const summary = document.querySelector(`[data-field="${item.platform}.summary"]`)
-      if (summary) summary.textContent = `Version ${item.version} · Build ${item.build} · ${mb}`
-      const minimum = document.querySelector(`[data-field="${item.platform}.minimum"]`)
-      if (minimum) minimum.textContent = item.minimum
-      const link = document.querySelector(`[data-link="${item.platform}"]`)
-      if (link && item.download_url) link.href = item.download_url
-    }
-  }).catch(() => {})
-})()
-</script>
-</body>
-</html>
+<script src="native.js"></script><script src="apps.js"></script><script type="module" src="app.js"></script></body></html>
