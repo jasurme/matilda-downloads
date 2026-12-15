@@ -416,5 +416,23 @@ window.CloudNative = {
   },
 }
 
-// Serves note and task images from this browser's cache at /images/…
+// Note and task images live in this browser's cache at /images/…. A service
+// worker serves them; where service workers are unavailable, a failed image is
+// swapped for a copy read straight from the cache.
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {})
+const imageCopies = new Map()
+document.addEventListener('error', async (event) => {
+  const img = event.target
+  if (!(img instanceof HTMLImageElement) || img.dataset.cacheTried) return
+  const path = new URL(img.src, location.href).pathname
+  if (!path.startsWith('/images/')) return
+  img.dataset.cacheTried = '1'
+  let copy = imageCopies.get(path)
+  if (!copy) {
+    const hit = await (await caches.open('matilda-images')).match(path)
+    if (!hit) { delete img.dataset.cacheTried; return }
+    copy = URL.createObjectURL(await hit.blob())
+    imageCopies.set(path, copy)
+  }
+  img.src = copy
+}, true)
