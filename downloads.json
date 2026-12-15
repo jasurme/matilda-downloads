@@ -17,13 +17,13 @@
     },
     {
       "platform": "android",
-      "filename": "Matilda-Android-2.1.apk",
-      "version": "2.1",
-      "build": 14,
+      "filename": "Matilda-Android-2.2.apk",
+      "version": "2.2",
+      "build": 15,
       "minimum": "Android 8 or later",
-      "size": 49272,
-      "sha256": "2cdb890629e7dc2d64baf7897b33fcfac144778d7c6161f3d81420eed7c70409",
-      "download_url": "downloads/Matilda-Android-2.1.apk"
+      "size": 20656,
+      "sha256": "1f5fcd1ccb8bc57390f3ac29aeac24fa6543ef1bf146c94343e38ddb1031bc46",
+      "download_url": "downloads/Matilda-Android-2.2.apk"
     }
   ]
 }
