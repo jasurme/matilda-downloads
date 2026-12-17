@@ -4,8 +4,8 @@
 //    fresh when online, so the app always matches the website.
 // 2. Serve note and task images (/api/images/cloud-<id>.image) from the
 //    cache the app fills from your Supabase storage.
-const VERSION = "ef1ff5b583c6"
-const SHELL = ["/", "/assets/index-BmYVg7PP.js", "/assets/index-CL567utZ.css", "/favicon.svg", "/icons.svg", "/sandbox.html", "/wallpapers/clover.jpg", "/wallpapers/star.png"]
+const VERSION = "7cca0b36cfdc"
+const SHELL = ["/", "/assets/index-BpSaCECT.js", "/assets/index-Dy_rRAOR.css", "/favicon.svg", "/icons.svg", "/sandbox.html", "/wallpapers/clover.jpg", "/wallpapers/star.png"]
 const SHELL_CACHE = 'matilda-shell-' + VERSION
 const PAGE_WAIT = 4000
 
