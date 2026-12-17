@@ -1,7 +1,7 @@
 {
   "version": "2.0",
   "build": 13,
-  "date": "2026-12-15",
+  "date": "2026-12-17",
   "installers": [
     {
       "platform": "mac",
@@ -17,13 +17,13 @@
     },
     {
       "platform": "android",
-      "filename": "Matilda-Android-2.2.apk",
-      "version": "2.2",
-      "build": 15,
+      "filename": "Matilda-Android-2.3.apk",
+      "version": "2.3",
+      "build": 16,
       "minimum": "Android 8 or later",
-      "size": 20656,
-      "sha256": "1f5fcd1ccb8bc57390f3ac29aeac24fa6543ef1bf146c94343e38ddb1031bc46",
-      "download_url": "downloads/Matilda-Android-2.2.apk"
+      "size": 21312,
+      "sha256": "b0ec2dd389d07a8a9a264018a88825403b680e57737a6d25aed2fe4fd7c13be3",
+      "download_url": "downloads/Matilda-Android-2.3.apk"
     }
   ]
 }
