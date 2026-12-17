@@ -1,0 +1,75 @@
+<!doctype html>
+<!--
+  Matilda's sandbox for diagrams and mini apps from chat. The app loads this
+  page in an <iframe sandbox="allow-scripts …"> without allow-same-origin, so
+  whatever runs here has an opaque origin: it cannot read Matilda's sign-in,
+  storage or pages, and it cannot navigate the app. Scripts may come from the
+  three public CDNs below; no other network access.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; style-src 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com https://fonts.googleapis.com; font-src data: https://fonts.gstatic.com https://cdn.jsdelivr.net; img-src data: blob: https:; media-src data: blob:; connect-src https://cdn.jsdelivr.net https://unpkg.com https://cdnjs.cloudflare.com; worker-src blob:; form-action 'none'; base-uri 'none'">
+<style>
+  html, body { margin: 0; background: #fff; color: #191919; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  #diagram { display: flex; justify-content: center; padding: 12px; overflow-x: auto; }
+  #diagram svg { max-width: 100%; height: auto; }
+  .error { padding: 12px 14px; font-size: 13px; color: #666; }
+</style>
+</head>
+<body>
+<script>
+(function () {
+  var host = window.parent;
+  function send(message) { host.postMessage(message, '*'); }
+  function fail(message) { send({ type: 'matilda-sandbox-error', message: String(message || 'Something went wrong.').slice(0, 300) }); }
+  function height() { return Math.ceil(document.documentElement.scrollHeight); }
+
+  // Mini apps report their height so the chat can size the card.
+  var SIZE_REPORTER = '<script>(function(){function h(){parent.postMessage({type:"matilda-sandbox-height",height:Math.ceil(document.documentElement.scrollHeight)},"*")}' +
+    'try{new ResizeObserver(h).observe(document.documentElement)}catch(e){}addEventListener("load",h);setTimeout(h,50);' +
+    'addEventListener("error",function(e){parent.postMessage({type:"matilda-sandbox-error",message:String(e.message||"Script error")},"*")})})()<\/script>';
+
+  function renderHtml(code) {
+    var html = String(code || '');
+    if (!/<html[\s>]/i.test(html) && !/<body[\s>]/i.test(html)) html = '<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body>' + html + '</body></html>';
+    // Writing a new document clears this page's listeners; the size reporter goes in with it.
+    document.open();
+    document.write(SIZE_REPORTER + html);
+    document.close();
+  }
+
+  function renderMermaid(code) {
+    var box = document.createElement('div');
+    box.id = 'diagram';
+    document.body.appendChild(box);
+    import('https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs').then(function (module) {
+      var mermaid = module.default;
+      mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'neutral', fontFamily: 'system-ui, -apple-system, "Segoe UI", sans-serif' });
+      return mermaid.render('matilda-diagram', String(code || ''));
+    }).then(function (result) {
+      box.innerHTML = result.svg;
+      // Measure after layout settles (fonts, the SVG's own size), and again whenever it changes.
+      var report = function () { send({ type: 'matilda-sandbox-height', height: height() }); };
+      report();
+      requestAnimationFrame(report);
+      setTimeout(report, 150);
+      setTimeout(report, 600);
+      try { new ResizeObserver(report).observe(document.body); } catch (e) {}
+    }).catch(function (error) {
+      fail(error && error.message ? error.message : 'Could not draw this diagram (are you offline?).');
+    });
+  }
+
+  window.addEventListener('message', function (event) {
+    if (event.source !== host) return;
+    var message = event.data || {};
+    if (message.type === 'html') renderHtml(message.code);
+    else if (message.type === 'mermaid') renderMermaid(message.code);
+  });
+  send({ type: 'matilda-sandbox-ready' });
+})();
+</script>
+</body>
+</html>
